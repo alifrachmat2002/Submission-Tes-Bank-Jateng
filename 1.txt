@@ -1,0 +1,19 @@
+WITH data_cabkor AS (
+    SELECT 
+    data_cabang_fix.id,
+    data_cabang_fix.nama as cabkor
+    FROM
+    	data_cabang_fix
+), data_cabang AS (
+    SELECT 
+    data_cabang_fix.id,
+    data_cabang_fix.nama as cabang,
+    data_cabang_fix.induk
+    FROM
+    	data_cabang_fix
+)
+SELECT 
+	data_cabkor.cabkor,
+	data_cabang_fix.nama as unit_kerja
+FROM data_cabang_fix
+	LEFT JOIN data_cabkor ON data_cabang_fix.induk = data_cabkor.id;

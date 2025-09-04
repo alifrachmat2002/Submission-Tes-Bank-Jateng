@@ -1,0 +1,1 @@
+SELECT data_nasabah_fix.Pekerjaan FROM `data_nasabah_fix`;

@@ -1,0 +1,7 @@
+SELECT 
+data_nasabah_fix.IdNasabah, 
+data_nasabah_fix.KodeCabang, 
+data_nasabah_fix.NamaNasabah,
+CASE WHEN STR_TO_DATE(CONCAT(SUBSTR(data_nasabah_fix.TanggalLahir,0,4),SUBSTR(data_nasabah_fix.TanggalLahir,4,2),SUBSTR(data_nasabah_fix.TanggalLahir,6,2)), "%Y-%m-%d") IS NOT null THEN "False" else "True" END as CekTanggal
+
+FROM data_nasabah_fix;
